@@ -1,0 +1,84 @@
+---
+import { getCollection } from "astro:content";
+import BikeCard from "../../components/BikeCard.astro";
+import { FEATURES } from "../../content.config";
+import Base from "../../layouts/Base.astro";
+
+const bikes = await getCollection("bikes");
+---
+
+<Base title="Bikes" description="Browse all six bikes and filter by feature.">
+  <h1>Bikes</h1>
+  <form class="filters" id="filters" hidden>
+    <fieldset>
+      <legend>Show bikes that have</legend>
+      {
+        FEATURES.map((feature) => (
+          <label>
+            <input type="checkbox" name="has" value={feature} />
+            {feature}
+          </label>
+        ))
+      }
+    </fieldset>
+    <p>
+      <span id="count" role="status"></span>
+      <button type="reset" id="clear" hidden>Clear filters</button>
+    </p>
+  </form>
+  <ul class="cards" id="bikes">
+    {bikes.map((bike, i) => <BikeCard bike={bike} eager={i < 3} />)}
+  </ul>
+  <p id="none" hidden>No bike has all of those. Try removing one.</p>
+</Base>
+
+<script>
+  const form = document.querySelector<HTMLFormElement>("#filters")!;
+  const cards = [...document.querySelectorAll<HTMLElement>("#bikes > li")];
+  const boxes = [...form.querySelectorAll<HTMLInputElement>("input")];
+  const count = document.querySelector<HTMLElement>("#count")!;
+  const none = document.querySelector<HTMLElement>("#none")!;
+  const clear = document.querySelector<HTMLElement>("#clear")!;
+
+  function apply() {
+    const wanted = boxes.filter((box) => box.checked).map((box) => box.value);
+    let shown = 0;
+    for (const card of cards) {
+      const has = card.dataset.features!.split("|");
+      card.hidden = !wanted.every((feature) => has.includes(feature));
+      if (!card.hidden) shown++;
+    }
+    count.textContent = `Showing ${shown} of ${cards.length} bikes`;
+    none.hidden = shown > 0;
+    clear.hidden = wanted.length === 0;
+    return wanted;
+  }
+
+  function readUrl() {
+    const wanted = new URLSearchParams(location.search).getAll("has");
+    for (const box of boxes) box.checked = wanted.includes(box.value);
+    apply();
+  }
+
+  function update() {
+    const query = new URLSearchParams(apply().map((value) => ["has", value]));
+    history.replaceState(
+      null,
+      "",
+      query.size ? `?${query}` : location.pathname,
+    );
+  }
+
+  form.addEventListener("change", update);
+  form.addEventListener("submit", (event) => event.preventDefault());
+  form.addEventListener("reset", (event) => {
+    event.preventDefault();
+    for (const box of boxes) box.checked = false;
+    update();
+    boxes[0].focus();
+  });
+  // Also covers returning with the back button, when browsers restore old state.
+  addEventListener("pageshow", readUrl);
+  readUrl();
+  form.hidden = false;
+</script>

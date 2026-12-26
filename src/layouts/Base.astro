@@ -1,0 +1,77 @@
+---
+import "@fontsource-variable/bricolage-grotesque";
+import "../styles/global.css";
+import { url } from "../url";
+
+interface Props {
+  title?: string;
+  description?: string;
+  image?: string;
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description = "Six bikes, what each one has, and a photo of every one.",
+  image,
+  noindex = false,
+} = Astro.props;
+const fullTitle = title ? `${title} | Bike Sharing` : "Bike Sharing";
+const nav = [
+  { href: url("bikes/"), label: "Bikes" },
+  { href: url("about/"), label: "About" },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
+    {
+      !noindex && (
+        <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+      )
+    }
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    {image && <meta property="og:image" content={new URL(image, Astro.site)} />}
+    <meta name="theme-color" content="#0a5f57" />
+    <link rel="icon" type="image/svg+xml" href={url("favicon.svg")} />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="brand" href={url()}>Bike Sharing</a>
+      <nav aria-label="Main">
+        {
+          nav.map(({ href, label }) => (
+            <a
+              href={href}
+              aria-current={
+                Astro.url.pathname === href
+                  ? "page"
+                  : Astro.url.pathname.startsWith(href)
+                    ? "true"
+                    : undefined
+              }
+            >
+              {label}
+            </a>
+          ))
+        }
+      </nav>
+    </header>
+    <main id="main" tabindex="-1"><slot /></main>
+    <footer class="site-footer">
+      <p>
+        By Andre Morrison.
+        <a href="https://github.com/iosdevelop/bike-sharing">Source on GitHub</a
+        >
+      </p>
+    </footer>
+  </body>
+</html>
