@@ -1,0 +1,44 @@
+---
+import { Image } from "astro:assets";
+import { getCollection } from "astro:content";
+import Base from "../../layouts/Base.astro";
+import { url } from "../../url";
+
+export async function getStaticPaths() {
+  const bikes = await getCollection("bikes");
+  return bikes.map((bike, i) => ({
+    params: { id: bike.id },
+    props: { bike, next: bikes[(i + 1) % bikes.length] },
+  }));
+}
+
+const { bike, next } = Astro.props;
+const { name, color, features, photo, alt } = bike.data;
+---
+
+<Base
+  title={name}
+  description={`${name}: ${features.join(", ").toLowerCase()}.`}
+  image={photo.src}
+>
+  <article class="bike">
+    <Image
+      src={photo}
+      alt={alt}
+      widths={[480, 720, 1080, 1500]}
+      sizes="(min-width: 48rem) 50vw, 92vw"
+      loading="eager"
+      fetchpriority="high"
+    />
+    <div>
+      <a href={url("bikes/")}>All bikes</a>
+      <h1>{name}</h1>
+      <p>Color: {color}</p>
+      <h2>Features</h2>
+      <ul class="features">
+        {features.map((feature) => <li>{feature}</li>)}
+      </ul>
+      <p>Next bike: <a href={url(`bikes/${next.id}/`)}>{next.data.name}</a></p>
+    </div>
+  </article>
+</Base>

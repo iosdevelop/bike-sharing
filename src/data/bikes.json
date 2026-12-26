@@ -1,0 +1,57 @@
+[
+  {
+    "id": "green-big",
+    "name": "Green Big",
+    "color": "Teal",
+    "features": ["Soft seat", "Hand brakes", "Kickstand"],
+    "photo": "../assets/bikes/green-big.jpg",
+    "alt": "Teal cruiser bike seen from above, with matching handlebars and a plastic cover on its seat"
+  },
+  {
+    "id": "purple",
+    "name": "Purple",
+    "color": "Purple",
+    "features": ["Soft seat", "Hand brakes", "Kickstand", "Multi-speed"],
+    "photo": "../assets/bikes/purple.jpg",
+    "alt": "Purple cruiser bike with a wide gray seat and white fenders, locked to a rack"
+  },
+  {
+    "id": "gentle-giant",
+    "name": "Gentle Giant",
+    "color": "White",
+    "features": [
+      "Soft seat",
+      "Hand brakes",
+      "Kickstand",
+      "Multi-speed",
+      "Cup holder",
+      "Basket"
+    ],
+    "photo": "../assets/bikes/gentle-giant.jpg",
+    "alt": "White cruiser bike with a tan seat and a cup holder on the handlebars"
+  },
+  {
+    "id": "black-panther",
+    "name": "Black panther",
+    "color": "Black",
+    "features": ["Soft seat", "Hand brakes", "Kickstand", "Multi-speed"],
+    "photo": "../assets/bikes/black-panther.jpg",
+    "alt": "Glossy black bike with mint wheel rims, locked with a blue cable"
+  },
+  {
+    "id": "grid-iron",
+    "name": "Grid Iron",
+    "color": "Mint",
+    "features": ["Soft seat", "Cup holder", "Basket"],
+    "photo": "../assets/bikes/grid-iron.jpg",
+    "alt": "Mint green cruiser bike with a quilted cream seat, copper wire basket and cup holder"
+  },
+  {
+    "id": "gray-panda",
+    "name": "Gray Panda",
+    "color": "Gray",
+    "features": ["Soft seat", "Hand brakes"],
+    "photo": "../assets/bikes/gray-panda.jpg",
+    "alt": "Gray mountain bike with a black and blue seat and knobby tires"
+  }
+]

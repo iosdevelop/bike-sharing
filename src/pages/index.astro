@@ -1,0 +1,42 @@
+---
+import { Image } from "astro:assets";
+import { getCollection } from "astro:content";
+import Base from "../layouts/Base.astro";
+import { url } from "../url";
+
+const bikes = await getCollection("bikes");
+const lead = bikes.find((bike) => bike.id === "grid-iron")!;
+---
+
+<Base image={lead.data.photo.src}>
+  <section class="hero">
+    <div>
+      <h1>Six bikes, one rack.</h1>
+      <p class="lede">
+        Some have baskets, some have gears, and all of them have a soft seat.
+        See what each one comes with.
+      </p>
+      <a class="button" href={url("bikes/")}>See the bikes</a>
+    </div>
+    <Image
+      src={lead.data.photo}
+      alt={lead.data.alt}
+      widths={[480, 720, 1080]}
+      sizes="(min-width: 48rem) 45vw, 92vw"
+      loading="eager"
+      fetchpriority="high"
+    />
+  </section>
+  <section aria-labelledby="names">
+    <h2 id="names">Pick one by name</h2>
+    <ul class="names">
+      {
+        bikes.map((bike) => (
+          <li>
+            <a href={url(`bikes/${bike.id}/`)}>{bike.data.name}</a>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</Base>

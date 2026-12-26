@@ -1,0 +1,22 @@
+---
+import Base from "../layouts/Base.astro";
+import { url } from "../url";
+---
+
+<Base title="About" description="Where this bike catalog came from.">
+  <div class="prose">
+    <h1>About</h1>
+    <p>
+      Bike Sharing is a small catalog of six bikes. Each one has a name, a photo
+      and a list of what it comes with. You can <a href={url("bikes/")}
+        >filter the bikes by feature</a
+      > to find one that suits you.
+    </p>
+    <p>
+      It started in December 2019 as a Gatsby site that pulled its bikes from
+      Drupal. In 2026 it was rebuilt with Astro. The bikes and photos are the
+      originals.
+    </p>
+    <p>This is a catalog only, so bikes can't be reserved here.</p>
+  </div>
+</Base>

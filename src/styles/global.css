@@ -1,3 +1,301 @@
-html {
-    background-color: white;
+:root {
+  --ground: #f1f8f6;
+  --ink: #12302c;
+  --soft: #43605b;
+  --teal: #0a5f57;
+  --mint: #bfe6da;
+  --reflector: #f08a24;
+  --radius: 0.75rem;
+  color-scheme: light;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0 auto;
+  max-width: 72rem;
+  padding: 0 clamp(1rem, 4vw, 2.5rem);
+  background: var(--ground);
+  color: var(--ink);
+  font:
+    1.0625rem/1.6 "Bricolage Grotesque Variable",
+    system-ui,
+    sans-serif;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+h1,
+h2 {
+  line-height: 1.1;
+  text-wrap: balance;
+}
+
+h1 {
+  margin: 0 0 1rem;
+  font-size: clamp(2.25rem, 1.5rem + 3.5vw, 4rem);
+  font-weight: 750;
+  letter-spacing: -0.025em;
+}
+
+h2 {
+  font-size: 1.375rem;
+}
+
+img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius);
+  background: var(--mint);
+}
+
+a {
+  color: var(--teal);
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+main:focus {
+  outline: none;
+}
+
+.skip {
+  position: absolute;
+  left: 1rem;
+  top: -5rem;
+  z-index: 1;
+  padding: 0.75rem 1rem;
+  background: var(--ink);
+  color: #fff;
+}
+
+.skip:focus {
+  top: 0;
+}
+
+.site-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 1.5rem;
+  padding: 1rem 0;
+}
+
+.site-header a {
+  display: inline-block;
+  padding: 0.5rem 0;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.site-header a:hover {
+  text-decoration: underline;
+}
+
+.brand {
+  font-size: 1.25rem;
+  font-weight: 750;
+}
+
+nav {
+  display: flex;
+  gap: 1.5rem;
+}
+
+nav a[aria-current] {
+  box-shadow: inset 0 -3px var(--reflector);
+}
+
+main {
+  padding: clamp(1rem, 4vw, 3rem) 0 4rem;
+}
+
+.site-footer {
+  padding: 1rem 0 2rem;
+  border-top: 1px solid var(--mint);
+  color: var(--soft);
+}
+
+.button {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border-radius: var(--radius);
+  background: var(--teal);
+  color: #fff;
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.button:hover {
+  background: var(--ink);
+}
+
+.lede {
+  max-width: 32ch;
+  margin: 0 0 2rem;
+  font-size: 1.25rem;
+}
+
+.hero,
+.bike {
+  display: grid;
+  gap: 2rem clamp(2rem, 6vw, 5rem);
+  align-items: center;
+}
+
+.hero {
+  margin-bottom: 4rem;
+}
+
+.hero img {
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+@media (min-width: 48rem) {
+  .hero,
+  .bike {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .bike {
+    align-items: start;
+  }
+}
+
+.names,
+.cards,
+.features {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.names {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 2rem;
+  font-size: clamp(1.5rem, 1.2rem + 1.5vw, 2.25rem);
+  font-weight: 650;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  gap: 2.5rem 1.5rem;
+}
+
+.card {
+  position: relative;
+}
+
+.card img {
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.card h2 {
+  margin: 1rem 0 0.25rem;
+}
+
+/* The whole card is clickable, but only the name is a link. */
+.card a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.card p {
+  margin: 0;
+  color: var(--soft);
+}
+
+.filters {
+  margin-bottom: 2rem;
+}
+
+.filters fieldset {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.filters legend {
+  margin-bottom: 0.5rem;
+  padding: 0;
+  font-weight: 650;
+}
+
+.filters label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 1px solid var(--soft);
+  border-radius: var(--radius);
+  background: #fff;
+  cursor: pointer;
+}
+
+.filters label:has(:checked) {
+  border-color: var(--teal);
+  background: var(--mint);
+}
+
+.filters input {
+  width: 1.125rem;
+  height: 1.125rem;
+  margin: 0;
+  accent-color: var(--teal);
+}
+
+.filters p {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 1rem;
+  min-height: 2.75rem;
+  margin: 0.5rem 0 0;
+}
+
+.filters button {
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--teal);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+
+.features li {
+  padding: 0.625rem 0;
+  border-top: 1px solid var(--mint);
+}
+
+.bike h1 {
+  margin-top: 1rem;
+}
+
+.prose {
+  max-width: 38rem;
 }

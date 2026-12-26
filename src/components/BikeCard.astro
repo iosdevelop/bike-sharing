@@ -1,0 +1,25 @@
+---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+import { url } from "../url";
+
+interface Props {
+  bike: CollectionEntry<"bikes">;
+  eager?: boolean;
+}
+
+const { bike, eager = false } = Astro.props;
+const { name, features, photo, alt } = bike.data;
+---
+
+<li class="card" data-features={features.join("|")}>
+  <Image
+    src={photo}
+    alt={alt}
+    widths={[320, 480, 720]}
+    sizes="(min-width: 64rem) 21rem, (min-width: 40rem) 45vw, 92vw"
+    loading={eager ? "eager" : "lazy"}
+  />
+  <h2><a href={url(`bikes/${bike.id}/`)}>{name}</a></h2>
+  <p>{features.join(", ")}</p>
+</li>
